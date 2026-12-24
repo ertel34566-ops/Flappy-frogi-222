@@ -25,14 +25,18 @@ jobs:
             git zip unzip openjdk-17-jdk python3-pip \
             autoconf libtool pkg-config zlib1g-dev \
             libncurses5-dev libncursesw5-dev \
-            cmake libffi-dev libssl-dev automake
+            cmake libffi-dev libssl-dev automake \
+            libtinfo5 || true
+          sudo apt-get install -y build-essential ccache libltdl-dev
 
-      - name: Install buildozer and cython
+      - name: Install stable buildozer and p4a
         run: |
           python -m pip install --upgrade pip
-          pip install buildozer cython==0.29.33
+          pip install "cython<3.0" "buildozer==1.5.0"
+          # Фиксируем стабильный python-for-android без бага с build-tools 38.0.0rc2
+          pip install "python-for-android==2023.9.16"
 
-      - name: Show project files (для отладки)
+      - name: Show project files
         run: |
           ls -la
           cat buildozer.spec
